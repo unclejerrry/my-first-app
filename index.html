@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome, Hudson</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a1a0a 0%, #0f2d0f 50%, #1a4a1a 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .card {
+      text-align: center;
+      padding: 60px 80px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.4);
+    }
+
+    .greeting {
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 5rem;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      border-radius: 2px;
+      margin: 0 auto 24px;
+    }
+
+    .message {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+      max-width: 360px;
+    }
+    #clickBtn {
+      margin-top: 20px;
+      padding: 12px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0a1a0a;
+      background: #FFD700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    #clickBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    #clickBtn:active {
+      transform: translateY(0);
+    }
+
+    #funMessage {
+      margin-top: 16px;
+      font-size: 1.1rem;
+      color: #FFD700;
+      min-height: 1.5em;
+    }
+
+    .custom-input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+      justify-content: center;
+    }
+
+    #customInput {
+      padding: 12px 18px;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      outline: none;
+      flex: 1;
+      max-width: 260px;
+      transition: border-color 0.2s;
+    }
+
+    #customInput:focus {
+      border-color: #FFD700;
+    }
+
+    #customInput::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    #displayBtn {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0a1a0a;
+      background: #FFD700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      white-space: nowrap;
+    }
+
+    #displayBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    #displayBtn:active {
+      transform: translateY(0);
+    }
+
+    #bigMessage {
+      margin-top: 24px;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #FFD700;
+      word-break: break-word;
+      line-height: 1.2;
+      min-height: 1.2em;
+      text-shadow: 0 0 24px rgba(255, 215, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="greeting" id="greeting"></p>
+    <h1>Hudson</h1>
+    <div class="divider"></div>
+    <p class="message">Great to have you here. This is your corner of the web — make it your own.</p>
+    <p style="font-size: 2.5rem; margin-top: 24px;">🐱</p>
+    <button onclick="showMessage()" id="clickBtn">Click Me</button>
+    <p id="funMessage"></p>
+
+    <div class="custom-input-row">
+      <input id="customInput" type="text" placeholder="Type your message..." maxlength="80" />
+      <button id="displayBtn" onclick="showCustomMessage()">Display</button>
+    </div>
+    <p id="bigMessage"></p>
+  </div>
+  <script>
+    const messages = [
+      "You just made a cat very happy 🐱",
+      "Hudson rules the internet! 👑",
+      "That's a certified banger click. ✅",
+      "The ginger cat approves of this action 🧡",
+      "You clicked it. Respect. 🫡",
+      "This page just got 10x cooler 😎",
+      "Meow meow meow meow meow 🐾",
+    ];
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+    document.getElementById("greeting").textContent = greeting;
+
+    function showMessage() {
+      const msg = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById("funMessage").textContent = msg;
+    }
+
+    function showCustomMessage() {
+      const text = document.getElementById("customInput").value.trim();
+      document.getElementById("bigMessage").textContent = text;
+    }
+
+    document.getElementById("customInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") showCustomMessage();
+    });
+  </script>
+</body>
+</html>
